@@ -1,73 +1,61 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'app.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'core/services/supabase_service.dart';
-import 'core/services/local_storage_service.dart';
-import 'core/services/connectivity_service.dart';
 import 'core/services/notification_service.dart';
+import 'core/services/sync_service.dart';
+import 'core/router/app_router.dart';
 
 void main() async {
-  // Assure que Flutter est initialisé
+  // Ensure Flutter is initialized
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Configure l'orientation (portrait uniquement)
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
+  // Initialize Hive
+  await Hive.initFlutter();
+  
+  // Initialize services
+  try {
+    await SupabaseService.initialize();
+    await NotificationService.instance.initialize();
+    await SyncService.instance.initialize();
+  } catch (e) {
+    debugPrint('Error initializing services: $e');
+  }
 
-  // Configure la barre de statut
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.dark,
-      systemNavigationBarColor: Colors.white,
-      systemNavigationBarIconBrightness: Brightness.dark,
-    ),
-  );
-
-  // Initialise les services
-  await _initializeServices();
-
-  // Lance l'application
+  // Run app
   runApp(
     const ProviderScope(
-      child: App(),
+      child: StylisteProApp(),
     ),
   );
 }
 
-/// Initialise tous les services de l'application
-Future<void> _initializeServices() async {
-  try {
-    debugPrint('🚀 Initialisation des services StylistePro...');
+class StylisteProApp extends StatelessWidget {
+  const StylisteProApp({super.key});
 
-    // 1. Stockage local (Hive)
-    debugPrint('📦 Initialisation Hive...');
-    await LocalStorageService.initialize();
-
-    // 2. Supabase
-    debugPrint('☁️ Initialisation Supabase...');
-    try {
-      await SupabaseService.initialize();
-    } catch (e) {
-      debugPrint('⚠️ Supabase non configuré: $e');
-      debugPrint('💡 Créez un fichier .env avec SUPABASE_URL et SUPABASE_ANON_KEY');
-    }
-
-    // 3. Connectivité
-    debugPrint('📡 Initialisation service de connectivité...');
-    await ConnectivityService.instance.initialize();
-
-    // 4. Notifications
-    debugPrint('🔔 Initialisation notifications...');
-    await NotificationService.instance.initialize();
-    await NotificationService.instance.requestPermission();
-
-    debugPrint('✅ Tous les services sont initialisés');
-  } catch (e, stackTrace) {
-    debugPrint('❌ Erreur lors de l\'initialisation: $e');
-    debugPrint('Stack trace: $stackTrace');
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      title: 'StylistePro',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        primaryColor: const Color(0xFFDB2777),
+        scaffoldBackgroundColor: const Color(0xFFFAFAFA),
+        fontFamily: GoogleFonts.inter().fontFamily,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFFDB2777),
+          primary: const Color(0xFFDB2777),
+          secondary: const Color(0xFF1E1B4B),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          elevation: 0,
+          iconTheme: IconThemeData(color: Color(0xFF1E1B4B)),
+        ),
+        useMaterial3: true,
+      ),
+      routerConfig: AppRouter.router,
+    );
   }
 }
