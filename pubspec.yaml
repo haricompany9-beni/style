@@ -1,0 +1,97 @@
+name: styliste_pro
+description: ERP SaaS pour ateliers de couture en Afrique
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Google Fonts
+  google_fonts: ^6.2.1
+  
+  # Supabase
+  supabase_flutter: ^2.5.6
+  
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+  
+  # Navigation
+  go_router: ^14.2.7
+  
+  # Animations
+  flutter_animate: ^4.5.0
+  shimmer: ^3.0.0
+  lottie: ^3.1.2
+  
+  # Images
+  image_picker: ^1.1.2
+  cached_network_image: ^3.3.1
+  flutter_svg: ^2.0.10+1
+  
+  # Formatting
+  intl: ^0.19.0
+  
+  # Charts
+  fl_chart: ^0.68.0
+  
+  # Local Storage
+  path_provider: ^2.1.4
+  sqflite: ^2.3.3+1
+  hive_flutter: ^1.1.0
+  
+  # Permissions & System
+  permission_handler: ^11.3.1
+  url_launcher: ^6.3.0
+  share_plus: ^9.0.0
+  connectivity_plus: ^6.0.5
+  
+  # PDF & Printing
+  pdf: ^3.11.1
+  printing: ^5.13.1
+  
+  # Audio & Speech
+  record: ^5.1.2
+  speech_to_text: ^6.6.2
+  
+  # Notifications
+  flutter_local_notifications: ^17.2.2
+  
+  # UI Components
+  dotted_border: ^2.1.0
+  smooth_page_indicator: ^1.1.0
+  pinput: ^5.0.0
+  modal_bottom_sheet: ^3.0.0
+  flutter_slidable: ^3.1.1
+  timeline_tile: ^2.0.0
+  table_calendar: ^3.1.2
+  
+  # Utils
+  rxdart: ^0.27.7
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+  dio: ^5.7.0
+  logger: ^2.4.0
+  flutter_dotenv: ^5.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  riverpod_generator: ^2.4.3
+  build_runner: ^2.4.12
+  freezed: ^2.5.7
+  json_serializable: ^6.8.0
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/lottie/
+    - assets/icons/
+    - .env
